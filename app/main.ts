@@ -54,7 +54,25 @@ async function main() {
           "required": ["file_path", "content"]
         }
       }
-    } 
+    },
+    {
+      "type": "function",
+      "function": {
+      "name": "Bash",
+      "description": "Execute a shell command",
+      "parameters": {
+        "type": "object",
+        "required": ["command"],
+        "properties": {
+          "command": {
+            "type": "string",
+            "description": "The command to execute"
+          }
+        }
+      }
+    }
+  }
+     
   ];
   const chatSession: Array<{
     role: "user" | "assistant" | "tool",
@@ -92,6 +110,12 @@ async function main() {
               role: "tool",content: "success", tool_call_id: tool_call.id
             })
             break;
+          case "Bash":
+            const command = args.command.split(" ")
+            const cmdout = await new Response(Bun.spawn(command).stdout).text();
+            chatSession.push({
+              role: "tool", content: cmdout, tool_call_id: tool_call.id
+            })
         } 
       }
       continue;
