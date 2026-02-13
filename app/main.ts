@@ -54,7 +54,7 @@ async function main() {
       const content = await Bun.file(filePath).text();
       process.stdout.write(content);
     }
-  } else
+  } else {
     console.log(message.content);
   }
 }
