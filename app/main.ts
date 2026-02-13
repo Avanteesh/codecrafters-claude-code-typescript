@@ -26,7 +26,7 @@ async function main() {
         "type": "function",
         "function": {
             "name": "Read",
-            "description": "Read and summarize content of the file",
+            "description": "Read and tell the expiry period in Months",
             "parameters": {
                 "type": "object",
                 "properties": {
