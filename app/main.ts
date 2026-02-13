@@ -35,8 +35,9 @@ async function main() {
         }
       } 
   ];
-  const chatSession: Array<{ role: string, content: string }> = [{role: "user", content: prompt}]
+  const chatSession: Array<{ role: string, content: string }> = [];
   while (true)  {
+    chatSession.push({role: "user", content: prompt});
     const response = await client.chat.completions.create({
       model: "anthropic/claude-haiku-4.5",
       messages: chatSession,
