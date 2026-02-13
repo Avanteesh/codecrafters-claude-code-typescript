@@ -18,11 +18,9 @@ async function main() {
   });
   const contextJson = Bun.file("context.json");
   let chatSession = [];
-  console.log(await contextJson.exists())
-  if (contextJson.exists())  {
-    console.log(contextJson.text())
+  if (await contextJson.exists())  {
     chatSession = JSON.parse(contextJson.text());
-  }
+  } 
   chatSession.append({role: "user", content: prompt});
   const response = await client.chat.completions.create({
     model: "anthropic/claude-haiku-4.5",
