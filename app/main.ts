@@ -47,10 +47,8 @@ async function main() {
   let message = response.choices[0].message;
   if (message.tool_calls && message.tool_calls.length > 0) {
     const toolCalls = message.tool_calls[0];
-    console.log(toolCalls);
-    if ("function" in toolCalls && toolCalls.function_name == "Read")  {
+    if ("function" in toolCalls && toolCalls.function.name == "Read")  {
       const args = JSON.parse(toolCalls.function.arguments);
-      console.log(args);
       const filePath = args.file_path;
       const content = await Bun.file(filePath).text();
       console.log(content);
