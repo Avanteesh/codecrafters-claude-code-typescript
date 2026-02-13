@@ -16,17 +16,8 @@ async function main() {
     apiKey: apiKey,
     baseURL: baseURL,
   });
-  const contextJson = Bun.file("context.json");
-  let chatSession = [];
-  if (await contextJson.exists())  {
-    chatSession = JSON.parse(await contextJson.text());
-  } 
-  chatSession.push({role: "user", content: prompt});
-  const response = await client.chat.completions.create({
-    model: "anthropic/claude-haiku-4.5",
-    messages: chatSession,
-    tools: [
-      {
+  const tools = [
+     {
         "type": "function",
         "function": {
             "name": "Read",
@@ -42,26 +33,30 @@ async function main() {
                 "required": ["file_path"]
             }
         }
-      }        
-    ]
-  });
-  if (!response.choices || response.choices.length === 0) {
-    throw new Error("no choices in response");
-  }
-  let message = response.choices[0].message;
-  if (message.tool_calls && message.tool_calls.length > 0) {
-    const toolCalls = message.tool_calls[0];
-    if ("function" in toolCalls && toolCalls.function.name == "Read")  {
-      const args = JSON.parse(toolCalls.function.arguments);
-      const filePath = args.file_path;
-      const content = await Bun.file(filePath).text();
-      console.log(content);
-      const serialized = JSON.stringify(chatSession);
-      await Bun.write("context.json", serialized);
+      } 
+  ];
+  const chatSession: Array<{ role: string, content: string }> = [{role: "user", content: prompt}]
+  while (true)  {
+    const response = await client.chat.completions.create({
+      model: "anthropic/claude-haiku-4.5",
+      messages: chatSession,
+      tools: tools
+    });
+    if (!response.choices || response.choices.length === 0) {
+      throw new Error("no choices in response");
     }
-  } else {
-    console.log(message.content);
-  }
+    let message = response.choices[0].message;
+    chatSession.push({role: "assistant", content: message})
+    if (message.tool_calls && message.tool_calls.length > 0) {
+      const toolCalls = message.tool_calls[0];
+      if ("function" in toolCalls && toolCalls.function.name == "Read")  {
+        const args = JSON.parse(toolCalls.function.arguments);
+        const filePath = args.file_path;
+        const content = await Bun.file(filePath).text();
+        console.log(content);
+      }
+    }
+  } 
 }
 
 main();
