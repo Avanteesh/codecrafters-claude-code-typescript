@@ -49,11 +49,15 @@ async function main() {
       throw new Error("no choices in response");
     }
     let message = response.choices[0].message;
-    chatSession.push({role: "assistant", content: message.content})
+    chatSession.push({
+      role: "assistant",content: message.content ?? null,
+      ...(message.tool_calls ? { tool_calls: message.tool_calls } : {})
+    });
     if (message.tool_calls && message.tool_calls.length > 0) {
       for (let tool_call of message.tool_calls) {
-        if ("function" in tool_call && tool_call.function.name == "Read")  {
-          const args = JSON.parse(tool_call.function.arguments);
+        const functionName = tool_call.function.name;
+        const args = JSON.parse(tool_call.function.arguments);
+        if (functionName == "Read")  {
           const filePath = args.file_path;
           const content = await Bun.file(filePath).text();
           chatSession.push({
