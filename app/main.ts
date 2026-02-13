@@ -53,7 +53,7 @@ async function main() {
                     "type": "function",
                     "function": {
                         "name": "Read",
-                        "arguments": "{\"file_path\": \"/path/to/file.txt\"}"
+                        "arguments": "{\"file_path\": \"file_path\"}"
                     }
                  }
               ]
