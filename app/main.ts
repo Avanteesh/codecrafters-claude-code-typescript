@@ -47,6 +47,7 @@ async function main() {
       throw new Error("no choices in response");
     }
     let message = response.choices[0].message;
+    console.log(message);
     chatSession.push({role: "assistant", content: message})
     if (message.tool_calls && message.tool_calls.length > 0) {
       const toolCalls = message.tool_calls[0];
