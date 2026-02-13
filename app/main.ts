@@ -12,15 +12,19 @@ async function main() {
   if (flag !== "-p" || !prompt) {
     throw new Error("error: -p flag is required");
   }
-
   const client = new OpenAI({
     apiKey: apiKey,
     baseURL: baseURL,
   });
-
+  const contextJson = new Bun.file("context.json");
+  let response = [];
+  if (contextJson.exists())  {
+    response = JSON.parse(contextJson.text());
+  }
+  response.append({role: "user", content: prompt});
   const response = await client.chat.completions.create({
     model: "anthropic/claude-haiku-4.5",
-    messages: [{ role: "user", content: prompt }],
+    messages: response,
     tools: [
       {
         "type": "function",
@@ -38,25 +42,7 @@ async function main() {
                 "required": ["file_path"]
             }
         }
-      },
-{
-  "type": "function",
-  "function": {
-    "name": "Read",
-    "description": "summarize the content of the file",
-    "parameters": {
-      "type": "object",
-      "properties": {
-        "file_content": {
-          "type": "string",
-          "description": "The content of a file"
-        }
-      },
-      "required": ["file_content"]
-    }
-  }
-}
-         
+      }        
     ]
   });
   if (!response.choices || response.choices.length === 0) {
@@ -70,6 +56,8 @@ async function main() {
       const filePath = args.file_path;
       const content = await Bun.file(filePath).text();
       console.log(content);
+      const serialized = JSON.stringify(response);
+      contextJson.write(serialized);
     }
   } else {
     console.log(message.content);
