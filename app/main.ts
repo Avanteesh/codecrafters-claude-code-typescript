@@ -89,7 +89,7 @@ async function main() {
           case "Write":
             await Bun.write(args.file_path, args.content);
             chatSession.push({
-              role: "tool",content: null, tool_call_id: tool_call.id
+              role: "tool",content: "success", tool_call_id: tool_call.id
             })
             break;
         } 
