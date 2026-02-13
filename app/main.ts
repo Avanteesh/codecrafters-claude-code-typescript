@@ -86,8 +86,7 @@ async function main() {
             })
             break;
           case "Write":
-            console.log(args);
-            const result = await Bun.file(args.file_path).write(args.content);
+            const result = await Bun.write(args.file_path, args.content);
             console.log(result);
             chatSession.push({
               role: "tool",content: result, tool_call_id: tool_call.id
