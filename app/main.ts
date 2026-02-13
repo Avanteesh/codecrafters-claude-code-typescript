@@ -19,7 +19,7 @@ async function main() {
   const contextJson = await Bun.file("context.json");
   let chatSession = [];
   if (contextJson.exists())  {
-    console.log(contextJson)
+    console.log(contextJson.text())
     chatSession = JSON.parse(contextJson.text());
   }
   chatSession.append({role: "user", content: prompt});
