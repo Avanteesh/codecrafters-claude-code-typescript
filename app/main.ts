@@ -41,7 +41,6 @@ async function main() {
         "description": "Write content to a file",
         "parameters": {
           "type": "object",
-          "required": ["file_path", "content"],
           "properties": {
             "file_path": {
               "type": "string",
@@ -51,7 +50,8 @@ async function main() {
               "type": "string",
               "description": "The content to write to the file"
             }
-          }
+          },
+          "required": ["file_path", "content"]
         }
       }
     } 
