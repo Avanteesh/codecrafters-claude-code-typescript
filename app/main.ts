@@ -16,7 +16,7 @@ async function main() {
     apiKey: apiKey,
     baseURL: baseURL,
   });
-  const contextJson = new Bun.file("context.json");
+  const contextJson = await Bun.file("context.json");
   let chatSession = [];
   if (contextJson.exists())  {
     chatSession = JSON.parse(contextJson.text());
