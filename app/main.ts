@@ -49,8 +49,8 @@ async function main() {
     chatSession.push({role: "assistant", content: message.content})
     if (message.tool_calls && message.tool_calls.length > 0) {
       for (let tool_call of message.tool_calls) {
-        if ("function" in tool_calls && tool_calls.function.name == "Read")  {
-          const args = JSON.parse(toolCalls.function.arguments);
+        if ("function" in tool_call && tool_call.function.name == "Read")  {
+          const args = JSON.parse(tool_call.function.arguments);
           const filePath = args.file_path;
           const content = await Bun.file(filePath).text();
           console.log(content);
