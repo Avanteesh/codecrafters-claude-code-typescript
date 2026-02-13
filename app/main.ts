@@ -20,20 +20,40 @@ async function main() {
      {
         "type": "function",
         "function": {
-            "name": "Read",
-            "description": "Read and return the contents of a file",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "file_path": {
-                        "type": "string",
-                        "description": "The path to the file to read"
-                    }
-                },
-                "required": ["file_path"]
+          "name": "Read",
+          "description": "Read and return the contents of a file",
+          "parameters": {
+              "type": "object",
+              "properties": {
+                "file_path": {
+                  "type": "string",
+                  "description": "The path to the file to read"
+                 }
+              },
+              "required": ["file_path"]
+          }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "Write",
+        "description": "Write content to a file",
+        "parameters": {
+          "type": "Object",
+          "properties": {
+            "file_path": {
+              "type": "string",
+              "description": "The path of the file to write to"
+            },
+            "content": {
+              "type": "string",
+              "description": "The content to write to the file"
             }
+          }
         }
-      } 
+      }
+    } 
   ];
   const chatSession: Array<{
     role: "user" | "assistant" | "tool",
@@ -57,13 +77,21 @@ async function main() {
       for (let tool_call of message.tool_calls) {
         const functionName = tool_call.function.name;
         const args = JSON.parse(tool_call.function.arguments);
-        if (functionName == "Read")  {
-          const filePath = args.file_path;
-          const content = await Bun.file(filePath).text();
-          chatSession.push({
-            role: "tool", content: content, tool_call_id: tool_call.id
-          })
-        }
+        switch(functionName) {
+          case "Read":
+            const filePath = args.file_path;
+            const content = await Bun.file(filePath).text();
+            chatSession.push({
+              role: "tool", content: content, tool_call_id: tool_call.id
+            })
+            break;
+          case "Write":
+            const result = await Bun.file(args.file_path).write(args.content);
+            chatSession.push({
+              role: "tool",content: result, tool_call_id: tool_call.id
+            })
+            break;
+        } 
       }
       continue;
     }
