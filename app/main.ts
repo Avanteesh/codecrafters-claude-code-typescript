@@ -35,9 +35,8 @@ async function main() {
         }
       } 
   ];
-  const chatSession: Array<{ role: string, content: string }> = [];
+  const chatSession: Array<{ role: string, content: string }> = [{role: "user", content: prompt}];
   while (true)  {
-    chatSession.push({role: "user", content: prompt});
     const response = await client.chat.completions.create({
       model: "anthropic/claude-haiku-4.5",
       messages: chatSession,
@@ -47,18 +46,23 @@ async function main() {
       throw new Error("no choices in response");
     }
     let message = response.choices[0].message;
-    console.log(message.content);
     chatSession.push({role: "assistant", content: message.content})
     if (message.tool_calls && message.tool_calls.length > 0) {
-      const toolCalls = message.tool_calls[0];
-      if ("function" in toolCalls && toolCalls.function.name == "Read")  {
-        const args = JSON.parse(toolCalls.function.arguments);
-        const filePath = args.file_path;
-        const content = await Bun.file(filePath).text();
-        console.log(content);
+      for (let tool_call of message.tool_calls) {
+        if ("function" in tool_calls && tool_calls.function.name == "Read")  {
+          const args = JSON.parse(toolCalls.function.arguments);
+          const filePath = args.file_path;
+          const content = await Bun.file(filePath).text();
+          console.log(content);
+        }
       }
+      continue;
     }
-  } 
+    if (message.content)  {
+      console.log(message.content);
+    }
+    break;
+  }
 }
 
 main();
