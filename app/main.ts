@@ -46,11 +46,17 @@ async function main() {
   }
   console.error("Logs from your program will appear here!");
   let message = response.choices[0].message;
-  console.log(message);
   if (message.tool_calls && message.tool_calls.length > 0) {
-    //
+    const toolCalls = message.tool_calls[0];
+    if ("function" in toolCalls && toolCalls.function_name == "Read")  {
+      const args = JSON.parse(toolCalls.function.arguments);
+      const filePath = args.file_path;
+      const content = await Bun.file(filePath).text();
+      process.stdout.write(content);
+    }
+  } else
+    console.log(message.content);
   }
-  console.log(response.choices[0].message.content);
 }
 
 main();
