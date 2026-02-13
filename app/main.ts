@@ -38,40 +38,18 @@ async function main() {
                 "required": ["file_path"]
             }
         }
-      },
-      {
-        "choices": [
-          {
-            "finish_reason": "stop",
-            "index": 0,
-            "message": {
-              "role": "assistant",
-              "content": null,
-              "tool_calls": [
-                 {
-                    "id": "call_abc123",
-                    "type": "function",
-                    "function": {
-                        "name": "Read",
-                        "arguments": "{\"file_path\": \"file_path\"}"
-                    }
-                 }
-              ]
-            }
-          }
-        ]
-      }
+      }      
     ]
   });
-
   if (!response.choices || response.choices.length === 0) {
     throw new Error("no choices in response");
   }
-
-  // You can use print statements as follows for debugging, they'll be visible when running tests.
   console.error("Logs from your program will appear here!");
-
-  // TODO: Uncomment the lines below to pass the first stage
+  let message = response.choices[0].message;
+  console.log(message);
+  if (message.tool_calls && message.tool_calls.length > 0) {
+    //
+  }
   console.log(response.choices[0].message.content);
 }
 
