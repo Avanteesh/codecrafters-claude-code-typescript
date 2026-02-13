@@ -38,9 +38,25 @@ async function main() {
                 "required": ["file_path"]
             }
         }
-      }      
+      }    
     ]
   });
+  /*
+{
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_abc123",
+      "function": {
+        "name": "Read",
+        "arguments": "{\"file_path\": \"README.md\"}"
+      }
+    }
+  ]
+}
+    
+  */ 
   if (!response.choices || response.choices.length === 0) {
     throw new Error("no choices in response");
   }
