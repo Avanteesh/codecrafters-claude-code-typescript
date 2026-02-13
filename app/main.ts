@@ -26,7 +26,7 @@ async function main() {
         "type": "function",
         "function": {
             "name": "Read",
-            "description": "Read and tell the expiry period in Months",
+            "description": "Read and return the contents of a file",
             "parameters": {
                 "type": "object",
                 "properties": {
@@ -38,7 +38,25 @@ async function main() {
                 "required": ["file_path"]
             }
         }
-      }   
+      },
+{
+  "type": "function",
+  "function": {
+    "name": "Read",
+    "description": "Read and determine the expiry period in months",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "file_content": {
+          "type": "string",
+          "description": "The file program file"
+        }
+      },
+      "required": ["file_content"]
+    }
+  }
+}
+         
     ]
   });
   if (!response.choices || response.choices.length === 0) {
