@@ -35,7 +35,10 @@ async function main() {
         }
       } 
   ];
-  const chatSession: Array<{ role: string, content: string }> = [{role: "user", content: prompt}];
+  const chatSession: Array<{
+    role: "user" | "assistant" | "tool",
+    content?: string, tool_call_id: string
+  }> = [{role: "user", content: prompt}];
   while (true)  {
     const response = await client.chat.completions.create({
       model: "anthropic/claude-haiku-4.5",
@@ -53,7 +56,9 @@ async function main() {
           const args = JSON.parse(tool_call.function.arguments);
           const filePath = args.file_path;
           const content = await Bun.file(filePath).text();
-          console.log(content);
+          chatSession.push({
+            role: "tool", content: content, tool_call_id: tool_call.id
+          })
         }
       }
       continue;
