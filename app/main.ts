@@ -19,7 +19,7 @@ async function main() {
   const contextJson = Bun.file("context.json");
   let chatSession = [];
   if (await contextJson.exists())  {
-    chatSession = JSON.parse(contextJson.text());
+    chatSession = JSON.parse(await contextJson.text());
   } 
   chatSession.push({role: "user", content: prompt});
   const response = await client.chat.completions.create({
@@ -57,7 +57,7 @@ async function main() {
       const content = await Bun.file(filePath).text();
       console.log(content);
       const serialized = JSON.stringify(chatSession);
-      contextJson.write(serialized);
+      await Bun.write("context.json", serialized);
     }
   } else {
     console.log(message.content);
