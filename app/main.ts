@@ -52,6 +52,7 @@ async function main() {
       const args = JSON.parse(toolCalls.function.arguments);
       const filePath = args.file_path;
       const content = await Bun.file(filePath).text();
+      console.log(content);
       process.stdout.write(content);
     }
   } else {
