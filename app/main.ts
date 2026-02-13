@@ -40,7 +40,7 @@ async function main() {
         "name": "Write",
         "description": "Write content to a file",
         "parameters": {
-          "type": "Object",
+          "type": "object",
           "properties": {
             "file_path": {
               "type": "string",
