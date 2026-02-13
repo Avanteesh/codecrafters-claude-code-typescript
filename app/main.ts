@@ -21,7 +21,7 @@ async function main() {
   if (await contextJson.exists())  {
     chatSession = JSON.parse(contextJson.text());
   } 
-  chatSession.append({role: "user", content: prompt});
+  chatSession.push({role: "user", content: prompt});
   const response = await client.chat.completions.create({
     model: "anthropic/claude-haiku-4.5",
     messages: response,
