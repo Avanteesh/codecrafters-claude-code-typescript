@@ -17,11 +17,11 @@ async function main() {
     baseURL: baseURL,
   });
   const contextJson = new Bun.file("context.json");
-  let response = [];
+  let chatSession = [];
   if (contextJson.exists())  {
-    response = JSON.parse(contextJson.text());
+    chatSession = JSON.parse(contextJson.text());
   }
-  response.append({role: "user", content: prompt});
+  chatSession.append({role: "user", content: prompt});
   const response = await client.chat.completions.create({
     model: "anthropic/claude-haiku-4.5",
     messages: response,
@@ -56,7 +56,7 @@ async function main() {
       const filePath = args.file_path;
       const content = await Bun.file(filePath).text();
       console.log(content);
-      const serialized = JSON.stringify(response);
+      const serialized = JSON.stringify(chatSession);
       contextJson.write(serialized);
     }
   } else {
