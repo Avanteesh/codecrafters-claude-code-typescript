@@ -44,7 +44,6 @@ async function main() {
   if (!response.choices || response.choices.length === 0) {
     throw new Error("no choices in response");
   }
-  console.error("Logs from your program will appear here!");
   let message = response.choices[0].message;
   if (message.tool_calls && message.tool_calls.length > 0) {
     const toolCalls = message.tool_calls[0];
