@@ -43,13 +43,13 @@ async function main() {
   "type": "function",
   "function": {
     "name": "Read",
-    "description": "Read and determine the expiry period in months",
+    "description": "summarize the content of the file",
     "parameters": {
       "type": "object",
       "properties": {
         "file_content": {
           "type": "string",
-          "description": "The file program file"
+          "description": "The content of a file"
         }
       },
       "required": ["file_content"]
